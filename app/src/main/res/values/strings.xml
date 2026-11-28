@@ -1,3 +1,17 @@
 <resources>
-    <string name="app_name">login</string>
+    <string name="app_name">Login</string>
+    <string name="label_user">Usuario</string>
+    <string name="label_password">Contraseña</string>
+    <string name="btn_login">Ingresar</string>
+    <string name="title_statement">Detalle de cuenta</string>
+    <string name="welcome">Bienvenido, %1$s</string>
+    <string name="last_movements">Últimos movimientos</string>
+    <string name="btn_confirm">Confirmar</string>
+    <string name="logout">Cerrar sesión</string>
+    <string name="alert_title">Atención</string>
+    <string name="error_required">Usuario y contraseña son obligatorios</string>
+    <string name="error_user_length">El usuario debe tener al menos 8 caracteres</string>
+    <string name="error_password_length">La contraseña debe tener al menos 6 caracteres</string>
+    <string name="error_network">No se pudieron cargar los movimientos. Revisa tu conexión.</string>
+    <string name="ok">Aceptar</string>
 </resources>
