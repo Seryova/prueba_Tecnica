@@ -34,7 +34,6 @@ class LoginActivity : AppCompatActivity() {
             return
         }
 
-        //enviando al usuario astatementactivity
         val intent = Intent(this, StatementActivity::class.java)
         intent.putExtra(StatementActivity.EXTRA_USER, user)
         startActivity(intent)
