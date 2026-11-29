@@ -23,6 +23,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
         android:layout_marginTop="72dp"
+        android:labelFor="@+id/etUser"
         android:text="@string/label_user"
         android:textColor="@color/text_gray"
         android:textSize="14sp" />
@@ -38,7 +39,7 @@
         android:maxLines="1"
         android:paddingStart="24dp"
         android:paddingEnd="24dp"
-        android:textColor="@color/primary"
+        android:textColor="@color/black"
         android:textSize="15sp" />
 
     <TextView
@@ -46,6 +47,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
         android:layout_marginTop="20dp"
+        android:labelFor="@+id/etPassword"
         android:text="@string/label_password"
         android:textColor="@color/text_gray"
         android:textSize="14sp" />
