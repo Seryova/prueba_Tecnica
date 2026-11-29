@@ -1,5 +1,4 @@
 package com.example.login
-
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -41,7 +40,7 @@ class FragmentStatement : Fragment() {
                 val response = ApiClient.api.getStatements()
                 adapter.submitList(response.statement)
             } catch (e: CancellationException) {
-                throw e // la pantalla se cerró: no tocar la vista
+                throw e
             } catch (e: Exception) {
                 showError()
             }
@@ -59,6 +58,6 @@ class FragmentStatement : Fragment() {
 
     override fun onDestroyView() {
         super.onDestroyView()
-        _binding = null // el fragment no debe guardar la vista cuando ya no existe
+        _binding = null
     }
 }

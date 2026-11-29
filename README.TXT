@@ -1,6 +1,4 @@
 PRUEBA ANDROID
-==========================================
-
 Autor: Sergio Pérez
 Repositorio: https://github.com/Seryova/prueba_Tecnica.git
 

@@ -5,7 +5,6 @@ import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.http.GET
 
 interface ApiService {
-    // GET "plano": sin headers ni parámetros, como pide el ejercicio
     @GET("user/statements")
     suspend fun getStatements(): StatementResponse
 }

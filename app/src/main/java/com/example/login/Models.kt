@@ -10,6 +10,6 @@ data class Statement(
     @SerializedName("description") val description: String,
     @SerializedName("date") val date: String,
     @SerializedName("amount") val amount: String,
-    @SerializedName("type") val type: String,      // "DEBIT" o "CREDIT"
+    @SerializedName("type") val type: String,
     @SerializedName("currency") val currency: String
 )

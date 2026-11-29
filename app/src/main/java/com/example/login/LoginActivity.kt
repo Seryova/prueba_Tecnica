@@ -22,7 +22,6 @@ class LoginActivity : AppCompatActivity() {
         val user = binding.etUser.text.toString().trim()
         val password = binding.etPassword.text.toString()
 
-        // Primera regla que falle = mensaje a mostrar; null = todo correcto
         val error = when {
             user.isEmpty() || password.isEmpty() -> getString(R.string.error_required)
             user.length < MIN_USER -> getString(R.string.error_user_length)
@@ -35,7 +34,7 @@ class LoginActivity : AppCompatActivity() {
             return
         }
 
-        // Validaciones correctas: ir a StatementActivity enviando el usuario
+        //enviando al usuario astatementactivity
         val intent = Intent(this, StatementActivity::class.java)
         intent.putExtra(StatementActivity.EXTRA_USER, user)
         startActivity(intent)
@@ -51,8 +50,9 @@ class LoginActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        // Al regresar de StatementActivity se limpia la contraseña
+        // Al regresar se limpia la contraseña
         binding.etPassword.text.clear()
+        binding.etUser.text.clear()
     }
 
     companion object {

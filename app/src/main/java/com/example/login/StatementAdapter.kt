@@ -48,7 +48,7 @@ class StatementAdapter : RecyclerView.Adapter<StatementAdapter.ViewHolder>() {
         )
     }
 
-    // "2019-12-20T12:07:32.000-0600"  ->  "20/12/2019 - 12:07"
+    // formatos de fecha y hora
     private fun formatDate(raw: String): String = try {
         val input = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSZ", Locale.US)
         val output = SimpleDateFormat("dd/MM/yyyy - HH:mm", Locale.US).apply {
@@ -56,10 +56,10 @@ class StatementAdapter : RecyclerView.Adapter<StatementAdapter.ViewHolder>() {
         }
         output.format(input.parse(raw)!!)
     } catch (e: Exception) {
-        raw // si la fecha viene en otro formato, se muestra tal cual
+        raw
     }
 
-    // "2800.00"  ->  "2,800.00"
+    // formato moneda
     private fun formatAmount(raw: String): String {
         val value = raw.toDoubleOrNull() ?: return raw
         return String.format(Locale.US, "%,.2f", value)

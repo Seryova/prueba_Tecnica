@@ -13,22 +13,22 @@ class StatementActivity : AppCompatActivity() {
         binding = ActivityStatementBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // 1. Toolbar propia, sin el título por defecto (usamos el TextView centrado)
+        //Toolbar
         setSupportActionBar(binding.toolbar)
         supportActionBar?.setDisplayShowTitleEnabled(false)
 
-        // 2. Usuario recibido desde LoginActivity
+        // se recibe usuario
         val user = intent.getStringExtra(EXTRA_USER).orEmpty()
         binding.tvWelcome.text = getString(R.string.welcome, user)
 
-        // 3. Cargar FragmentStatement solo la primera vez (no al girar la pantalla)
+        // cargar fragmento
         if (savedInstanceState == null) {
             supportFragmentManager.beginTransaction()
                 .replace(R.id.fragmentContainer, FragmentStatement())
                 .commit()
         }
 
-        // 4. Logout y Confirmar: finalizar esta Activity y volver al Login
+        // finaliza actividad y vuelve al login
         binding.btnLogout.setOnClickListener { finish() }
         binding.btnConfirm.setOnClickListener { finish() }
     }
