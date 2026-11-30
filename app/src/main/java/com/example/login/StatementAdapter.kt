@@ -42,13 +42,12 @@ class StatementAdapter : RecyclerView.Adapter<StatementAdapter.ViewHolder>() {
         holder.binding.tvDate.text = formatDate(item.date)
 
         val sign = if (isDebit) "-" else "+"
-        holder.binding.tvAmount.text = "$sign $ ${formatAmount(item.amount)}"
+        holder.binding.tvAmount.text = "$sign Q. ${formatAmount(item.amount)}"
         holder.binding.tvAmount.setTextColor(
             ContextCompat.getColor(context, if (isDebit) R.color.debit else R.color.credit)
         )
     }
 
-    // formatos de fecha y hora
     private fun formatDate(raw: String): String = try {
         val input = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSZ", Locale.US)
         val output = SimpleDateFormat("dd/MM/yyyy - HH:mm", Locale.US).apply {
@@ -59,7 +58,6 @@ class StatementAdapter : RecyclerView.Adapter<StatementAdapter.ViewHolder>() {
         raw
     }
 
-    // formato moneda
     private fun formatAmount(raw: String): String {
         val value = raw.toDoubleOrNull() ?: return raw
         return String.format(Locale.US, "%,.2f", value)

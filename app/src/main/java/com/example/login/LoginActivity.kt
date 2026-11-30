@@ -49,7 +49,7 @@ class LoginActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        // Al regresar se limpia la contraseña
+
         binding.etPassword.text.clear()
         binding.etUser.text.clear()
     }
